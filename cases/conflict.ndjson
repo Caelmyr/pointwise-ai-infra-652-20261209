@@ -1,0 +1,5 @@
+{"op":"adopt-scores","scores":{"live":0}}
+{"op":"publish"}
+{"op":"adopt-scores","scores":{"left":-200,"right":203}}
+{"op":"publish"}
+{"op":"predict","rows":["live","left","right"]}

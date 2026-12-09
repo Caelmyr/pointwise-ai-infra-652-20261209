@@ -1,0 +1,10 @@
+{"op":"adopt-scores","scores":{"live":0}}
+{"op":"publish"}
+{"op":"adopt-scores","scores":{"left":-200,"right":203}}
+{"op":"attach","reader":"live-reader","row":"live"}
+{"op":"publish"}
+{"op":"predict","rows":["live","left","right"]}
+{"op":"read-attached","reader":"live-reader"}
+{"op":"release","reader":"live-reader"}
+{"op":"publish"}
+{"op":"predict","rows":["live","left","right"]}

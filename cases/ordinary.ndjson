@@ -1,0 +1,6 @@
+{"op":"adopt-scores","scores":{"a":-11,"b":42}}
+{"op":"publish"}
+{"op":"attach","reader":"panel","row":"b"}
+{"op":"predict","rows":["a","b","missing"]}
+{"op":"read-attached","reader":"panel"}
+{"op":"release","reader":"panel"}
