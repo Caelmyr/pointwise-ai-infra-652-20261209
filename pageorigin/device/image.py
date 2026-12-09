@@ -43,3 +43,12 @@ class PageImage:
             names.append(name)
             contents.append(self.descriptor.encode_clamped(score))
         return PageImage(bytes(contents), tuple(names))
+
+    @classmethod
+    def build(cls, origin, entries):
+        """Pack rows whose scores are all exactly representable under one origin."""
+        descriptor = Descriptor(origin)
+        names = tuple(name for name, _ in entries)
+        contents = bytearray(descriptor.to_bytes())
+        contents.extend(descriptor.encode_exact(score) for _, score in entries)
+        return cls(bytes(contents), names)

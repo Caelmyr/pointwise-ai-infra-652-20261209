@@ -27,6 +27,13 @@ class PageDevice:
     def has_readers(self):
         return bool(self._readers)
 
+    @property
+    def locked_origin(self):
+        """While a reader holds a byte, the descriptor origin must not move."""
+        if not self._readers:
+            return None
+        return self._visible.descriptor.origin
+
     def install(self, image):
         if not isinstance(image, PageImage):
             raise TypeError('device can install only a packed page')

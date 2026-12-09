@@ -1,7 +1,8 @@
 """One long-lived ordered publish and inference session."""
 from pageorigin.contracts import InputError, identifier, object_fields
-from pageorigin.device import PageDevice
+from pageorigin.device import PageDevice, PageImage
 from pageorigin.serving.inbox import Inbox, Publication
+from pageorigin.serving.planning import plan_publication
 from pageorigin.serving.queries import Prediction
 
 
@@ -12,8 +13,14 @@ class Session:
 
     def publish(self):
         staged = self.inbox.entries()
-        image = self.device.visible.append_clamped(staged) if staged else None
-        return Publication(self.inbox, (name for name, _ in staged), image).install(self.device)
+        image = None
+        adopted = ()
+        if staged:
+            plan = plan_publication(staged, self.device.visible, self.device.locked_origin)
+            adopted = plan.adopted
+            if adopted:
+                image = PageImage.build(plan.origin, plan.visible + adopted)
+        return Publication(self.inbox, (name for name, _ in adopted), image).install(self.device)
 
     def dispatch(self, command):
         if not isinstance(command, dict):
